@@ -25,20 +25,21 @@ test("a wrong password shows an error and stays on the sign-in page [R1.2]", asy
 
 test("a curator creates an account that can then sign in [R1.3]", async ({ page }) => {
   const newEmail = `new.member.${Date.now()}@promptshelf.example`;
+  const tempPassword = `Temp-${Date.now()}-${Math.random().toString(36).slice(2)}`;
   await signInAs(page, CURATOR);
   await expect(page).toHaveURL("/");
 
   await page.goto("/accounts");
   await page.getByLabel("Name").fill("Alex Morgan");
   await page.getByLabel("Email").fill(newEmail);
-  await page.getByLabel("Temporary password").fill("Temp-Pass-2025");
+  await page.getByLabel("Temporary password").fill(tempPassword);
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page.getByRole("status")).toContainText(newEmail);
 
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL("/sign-in");
 
-  await signInAs(page, { email: newEmail, password: "Temp-Pass-2025" });
+  await signInAs(page, { email: newEmail, password: tempPassword });
   await expect(page).toHaveURL("/");
 });
 
