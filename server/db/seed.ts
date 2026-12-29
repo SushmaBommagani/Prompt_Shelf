@@ -1,32 +1,41 @@
+function requireEnv(name: string): string {
+  const value = process.env[name];
+  if (!value) throw new Error(`Set ${name} in the app settings to create the sample accounts.`);
+  return value;
+}
+
+const curatorPassword = () => requireEnv("SEED_CURATOR_PASSWORD");
+const memberPassword = () => requireEnv("SEED_MEMBER_PASSWORD");
+
 export const SEED_USERS = [
   {
     name: "Maya Chen",
     email: "maya.chen@promptshelf.example",
-    password: process.env.SEED_CURATOR_PASSWORD ?? "change-me-curator",
+    password: curatorPassword(),
     role: "curator" as const,
   },
   {
     name: "Jordan Reyes",
     email: "jordan.reyes@promptshelf.example",
-    password: process.env.SEED_MEMBER_PASSWORD ?? "change-me-member",
+    password: memberPassword(),
     role: "member" as const,
   },
   {
     name: "Sam Okafor",
     email: "sam.okafor@promptshelf.example",
-    password: process.env.SEED_MEMBER_PASSWORD ?? "change-me-member",
+    password: memberPassword(),
     role: "member" as const,
   },
   {
     name: "Lena Berg",
     email: "lena.berg@promptshelf.example",
-    password: process.env.SEED_MEMBER_PASSWORD ?? "change-me-member",
+    password: memberPassword(),
     role: "member" as const,
   },
   {
     name: "Tom Hughes",
     email: "tom.hughes@promptshelf.example",
-    password: process.env.SEED_MEMBER_PASSWORD ?? "change-me-member",
+    password: memberPassword(),
     role: "member" as const,
   },
 ];
