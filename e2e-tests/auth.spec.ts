@@ -17,7 +17,8 @@ test("a member who signs in with the right password is taken to the library [R1.
 });
 
 test("a wrong password shows an error and stays on the sign-in page [R1.2]", async ({ page }) => {
-  await signInAs(page, { email: MEMBER.email, password: "not-the-password" });
+  const wrongPassword = `wrong-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  await signInAs(page, { email: MEMBER.email, password: wrongPassword });
   await expect(page.getByRole("alert")).toHaveText("Wrong email or password.");
   await expect(page).toHaveURL("/sign-in");
   await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
